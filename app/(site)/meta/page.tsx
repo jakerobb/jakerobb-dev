@@ -44,7 +44,7 @@ export default function Meta() {
       </P>
       <h2>Licensing</h2>
       <P>
-        This site and its contents are &copy; 2019 Jake Robb (me). The source is governed by the <a
+        This site and its contents are &copy; 2019 Jake Robb (me), except where noted. The source is governed by the <a
         href="https://choosealicense.com/licenses/agpl-3.0/#">GNU Affero General Public License version 3.0
         (AGPLv3)</a>. At the time I chose it, this was the strongest available &ldquo;copyleft&rdquo; license, which
         feels like the right approach. I&apos;d appreciate feedback if anyone thinks this is a mistake.
