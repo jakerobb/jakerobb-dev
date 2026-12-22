@@ -1,0 +1,106 @@
+name: Promote to live
+
+# Puts a version of the beta site on jakerobb.dev, without rebuilding it. To undo
+# a release, promote the version before it.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to promote, from the corner of the beta site's pages (like 20261222174116)
+        type: string
+        required: true
+
+run-name: Promote ${{ inputs.version }} to live
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote
+
+jobs:
+  # On a hosted runner, because it needs Docker.
+  files:
+    if: vars.R2_ENDPOINT != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the site from its image
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]{14}$ ]]; then
+            echo "::error::\"$VERSION\" isn't a version. They look like 20261222174116."
+            exit 1
+          fi
+          bash scripts/files-from-image.sh "docker.io/jakerobb/jakerobb-dev:$VERSION" out
+          if [[ "$(jq --raw-output .version out/version.json)" != "$VERSION" ]]; then
+            echo "::error::The image tagged $VERSION has a different version in it."
+            exit 1
+          fi
+
+      - name: Check links
+        run: node scripts/check-links.mjs
+
+      - name: Hand over to the next job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: out/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 1
+
+  live:
+    needs: files
+    # On my own cluster (homelab's argocd/apps/arc-runners-jakerobb-dev/), because
+    # the R2 token only works from my home IP address.
+    runs-on: arc-runner-jakerobb-dev
+    timeout-minutes: 15
+    # Lists each release under Deployments on GitHub.
+    environment:
+      name: live
+      url: https://jakerobb.dev
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Get the site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: out/
+
+      # Files with a hash in their names are cached for good and go first. Old
+      # ones are left for pages that are already open; other files that are no
+      # longer part of the site are deleted.
+      - name: Upload
+        env:
+          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node scripts/upload.mjs out jakerobb-dev-site --immutable _next/static --delete
+
+      - name: Summarize
+        run: |
+          version="$(node -p 'require("./out/version.json").version')"
+          commit="$(node -p 'require("./out/version.json").commit')"
+          echo "$version (commit $commit) is on jakerobb.dev." >> "$GITHUB_STEP_SUMMARY"

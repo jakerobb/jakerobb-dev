@@ -29,16 +29,21 @@ values computed while rendering a page are fixed until the next build.
 Photos carry metadata, which can include where they were taken. CI rejects images that have any; `npm run fix:images`
 removes it without recompressing them.
 
-To work on the site and an app together, build the app, serve its `dist/` as `car-calculators/beta/` or
-`network-designer/beta/` on another port (with CORS allowed), and start the site with `NEXT_PUBLIC_APPS_URL` set to that
-address and `NEXT_PUBLIC_APPS_CHANNEL=beta`.
+Everywhere but on jakerobb.dev itself, the site loads the apps' beta versions. To work on the site and an app together,
+build the app, serve its `dist/` as `car-calculators/beta/` or `network-designer/beta/` on another port (with CORS
+allowed), and start the site with `NEXT_PUBLIC_APPS_URL` set to that address.
 
 ## Publishing
 
-`publish.yml` has two jobs, each off until its repository variable and secrets are set:
+- **Beta:** every push to `main` builds an nginx image (`publish.yml`), for a site on my home network. That site shows its
+  version, like `20261222174116`, in the corner of each page.
+- **Live:** run the **Promote to live** workflow (`promote.yml`) with a version that's been on beta. It copies the site out
+  of that version's image, without rebuilding it, and uploads it to a Cloudflare R2 bucket. To undo a release, promote the
+  version before it.
 
-- **Beta:** every push to `main` builds an nginx image for a site on my home network, which loads the apps' beta releases.
-- **Live:** run by hand, with `live` chosen. It uploads the site to a Cloudflare R2 bucket.
+[jakerobb.dev/version.json](https://jakerobb.dev/version.json) says which version is live, and which commit it was built
+from. Past releases are under Deployments on GitHub. The apps are promoted separately, from their own repositories: if a
+change here needs a change to an app, promote the app first.
 
 The infrastructure for both is in [homelab](https://github.com/jakerobb/homelab).
 
