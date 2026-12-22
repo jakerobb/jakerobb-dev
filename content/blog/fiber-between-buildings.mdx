@@ -1,0 +1,32 @@
+---
+title: "Use fiber for network connections between buildings"
+date: 2025-10-14
+description: "Don't connect separate buildings with copper!"
+emoji: "⚠️"
+tags: ["networking", "ethernet"]
+---
+
+Modern electrical code requires every building to have its own electrical ground. Every Earth ground has a different
+potential, and that difference can change over time. If you create a copper connection between separately grounded
+equipment, then you create a path for current to flow between those grounds. That current can damage your equipment,
+and it can be dangerous to you as well.
+
+Those of us who are into the hobby enough to be running Ethernet between buildings at home are likely to have some
+pretty serious equipment. Maybe you have a server in one building and a workstation in another. Maybe you have a PoE
+switch powering lots of cameras or access points in another building. Maybe you have a NAS in one building and a media
+center in the other. In any case, you probably have equipment that you care about, and a limited budget. So please,
+don't risk damaging it by running copper cables between buildings. The difference in cost between a CAT6 cable and a
+pair of SFP+ modules connected with some fiber is tiny compared to the cost of replacing your equipment.
+
+Surge protectors, UPSes, power conditioners, and the like cannot protect you from this. Those devices all bond the
+ground across their inputs and outputs, so they don't stop this current from flowing.
+
+**There are two ways to prevent this.**
+
+1. Use fiber, which does not conduct electricity.
+2. Ground all of your equipment properly. Don't make any mistakes! Many home network devices don't have a grounding lug,
+   and it's easy to make a mistake simply by using the wrong cable somewhere. In my opinion, it's not worth the risk.
+
+If you're a pro who understands all the ins and outs, be my guest &mdash; go with Option 2. But for most of us, Option 1
+is simpler, safer, and often cheaper. Plus, you have an awesome fiber network at home you can brag about to your
+friends!

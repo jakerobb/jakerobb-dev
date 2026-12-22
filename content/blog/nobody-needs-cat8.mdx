@@ -1,0 +1,72 @@
+---
+title: "Nobody needs CAT8"
+date: 2025-10-13
+description: "Vendors want to sell you CAT8 ethernet cables. Don't waste your money! (Avoid CAT7 too!)"
+emoji: "💸"
+tags: ["networking", "ethernet", "cables", "cat5e", "cat6", "cat7", "cat8"]
+---
+
+When your typical user is setting up their home network, at some point they find that they need an Ethernet cable. Maybe
+they want to connect their gaming console to the router, or they want to connect a desktop computer to the network. Most
+of us go straight to Amazon and search for "Ethernet cable". You quickly see a wide array of results -- CAT5, CAT5e,
+CAT6, CAT6a, CAT7, CAT8, and maybe more. Which one do you buy?
+
+The typical user doesn't know the difference. They want a cable that works. They likely care more about the length, color,
+and price than they do about the category. But they don't want to screw this up, and the prices are pretty similar, so a
+lot of people (especially people who think their use cases are more advanced than they really are) will buy the highest
+category cable they see, thinking that it's the "best" choice.
+
+This is a mistake. You don't need CAT8 cables. You don't even need CAT7 cables. In fact, you probably don't even need
+CAT6a cables. For most home users, CAT5e and CAT6 cables are perfectly fine.
+
+**More to the point: if you're looking at CAT7 or CAT8 on Amazon, you're probably being scammed.**
+
+CAT7 is a special category of cable that is not recognized by the TIA/EIA (the main standards body for networking
+cables). It was developed by a different standards body (ISO/IEC) and is not widely used. It doesn't even use the same
+connectors as the other categories (it uses GG45 or TERA connectors instead of the standard RJ45 connectors). So if you
+uy something labeled as CAT7 and it has RJ45 connectors, it's not really CAT7. What else is the vendor lying about? I've
+heard too many stories of people buying CAT7 cables on Amazon, only to have quality, reliability, or performance issues.
+
+CAT8 is in a similar boat. It does use RJ45 connectors, but it's designed for data centers and other high-performance
+applications. It supports speeds up to 40Gbps, but network equipment that supports those speeds _with that connector_ are
+practically nonexistent. There is no real market for these outside of people who are tricked into buying them for home
+use, and as such the quality is often questionable, and in practice you'll see those same reliability and performance
+issues you get with CAT7.
+
+**So what kind of cables should I actually buy?**
+
+TL;DR: for most people, probably CAT5e. CAT6 is fine too.
+
+Most modern home network equipment supports 1Gbps. That's one billion ones and zeros per second. Some more advanced
+equipment supports 2.5Gbps, 5Gbps, or even 10Gbps. As fiber-to-the-home becomes more common, home internet speeds are
+increasing, and some people are getting 1Gbps or faster internet connections, meaning they might stand to benefit
+from a home network capable of >1Gbps. In general, your home network should be at least as fast as your internet
+connection.
+
+All of those will work fine on CAT5 in most cases. All you need is a cable with all eight conductors connected.
+
+First thing to know: CAT6 has been a standard for more than twenty years. The cables are common and affordable. CAT5e is
+older, and CAT5 is older still. _They all support 1Gbps just fine, and will probably go faster than that in practice if
+the connected equipment is capable of it._ You'll see specs that say CAT5e supports 1Gbps up to 100 meters, and CAT6
+supports 10Gbps up to 55 meters. But that's just the official spec, and it's conservative. It's what the cable is
+_guaranteed_ to deliver under some pretty terrible conditions, with lots of electromagnetic interference. In practice,
+cables often exceed those specs.
+
+CAT6 is common enough today that it doesn't usually cost significantly more than CAT5e. So if you're buying new cables,
+CAT6 is a good choice. It will work fine for 1Gbps, and it's more likely to work well for 2.5Gbps, 5Gbps, or 10Gbps if
+you have equipment that supports those speeds. CAT6a is a bit more expensive, and is only really necessary if you need
+to run 10Gbps over longer distances (although fiber with SFP+ ports is preferable for that scenario -- see below).
+
+**What if I want to go faster than 10Gbps?**
+
+_Note: this applies if for use cases targeting 10Gbps as well._
+
+In general, modern equipment capable of these speeds don't do it with RJ45 ports. They have SFP+, SFP28, or QSFP+ ports,
+which are capable of 10, 25, and 100Gbps, respectively. They use fiber optic cables for longer runs or DAC (direct
+attach copper) cables for shorter runs. There are no CAT-anything cables that work in these ports, so the question is
+moot.
+
+If you do have equipment with 10GBASE-T ports (RJ45 ports capable of 10Gbps), you can use CAT6 or CAT6a cables. The
+ratings say CAT6 is good for up to 55 meters and CAT6a is good for up to 100 meters, but in practice, CAT6 will be fine
+for any in-home cable run. If you need to run longer distances (especially between buildings), fiber is a better choice
+anyway.

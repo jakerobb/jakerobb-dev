@@ -1,0 +1,9 @@
+@plugin "@tailwindcss/typography";
+
+.page {
+  @apply prose;
+}
+
+li:last-child {
+  margin-bottom: 0.3em;
+}

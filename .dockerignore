@@ -1,0 +1,9 @@
+.git
+.github/
+.idea/
+.next/
+node_modules/
+out/
+Dockerfile
+README.md
+SECURITY.md

@@ -1,0 +1,39 @@
+@reference "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+.page {
+   p {
+     @apply prose;
+   }
+
+   figure {
+     display: inline-block;
+     text-align: right;
+     float: right;
+     width: 50%;
+     margin: 0.4em;
+     transition: ease-in-out all 0.2s;
+
+     img {
+       width: 40ch;
+       transition: ease-in-out all 0.2s;
+     }
+
+     figcaption {
+       font-size: 0.75em;
+       text-align: center;
+       margin-bottom: 1em;
+     }
+   }
+
+   figure:hover {
+     transition: ease-in-out all 0.2s;
+     width: 75%;
+
+     img {
+       width: 80ch;
+       z-index: 1;
+       transition: ease-in-out all 0.2s;
+     }
+   }
+ }

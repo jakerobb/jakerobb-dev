@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets and local settings
+.env*
+*.key
+*.pem
+settings.local.json
+
+# IDE
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Not the macOS folder icon that a global "Icon" rule is meant for
+!icon/

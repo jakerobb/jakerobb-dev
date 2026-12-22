@@ -1,0 +1,41 @@
+---
+title: "Gateways aren't switches"
+date: 2025-08-18
+description: "Why you might not want to use your UniFi gateway as a switch"
+emoji: "🙅🏻‍♂️"
+tags: ["networking", "ubiquiti"]
+---
+
+I frequently see questions on [r/Ubiquiti](https://www.reddit.com/r/Ubiquiti) where people ask for feedback on their proposed network setup, and they post a diagram like this (with apologies to the Reddit user who posted this very diagram):
+
+<Image src="/proposed-network-topology.webp" width={600} height={420} alt="Diagram depicting a local-area network where some devices are connected to the switch and some to the gateway" />
+
+A setup like this is almost perfect -- you have everything on the switch that fits. But there's that pesky NAS plugged into the gateway. It will work fine, but there's a bottleneck between your NAS and everything else. How much this matters depends on how you use your NAS, and about how much you care about having the full 2.5Gbps throughput.
+
+With a proper switch, there is always[^1] a full-bandwidth signal path directly from each port to every other port. That means that if you have five 2.5GbE ports like the Cloud Gateway Max, you have the capacity for 5&times;2.5 = 12.5Gbps total bidirectional throughput. However, all traffic that comes through a gateway has to go through the CPU to make IDS/IPS possible (among other things), and the CGMax's CPU is nowhere near fast enough for 12.5Gbps. More like 5Gbps -- total, in both directions, for both LAN and WAN traffic. The CPU-based approach consumes more power and generates more heat than the switch approach. If you have IDS/IPS enabled and there's significant WAN traffic, that's going to consume a bunch of CPU which will then not be available for switching, reducing total bandwidth across gateway ports even further. If you're running Protect with a bunch of cameras, that consumes a bunch of CPU too.
+
+When designing your network, keep the CPU utilization of your gateway in mind. Ubiquiti doesn't publish the max switching throughput of their gateways, but in my experience it is roughly double what they advertise for IDS/IPS throughput at peak, and it will decrease as you add more CPU-dependent functions, like IDS/IPS (which is only consuming CPU when there's inbound network traffic), cameras (assuming you don't have a dedicated NVR), region blocking, etc.
+
+As I said, it'll work fine; it's just not ideal. The best way to avoid this entire issue is to ensure that your gateway has only one LAN connection (to a switch).
+
+The ideal solution is (perhaps obviously) a bigger switch. In this case, replacing the Flex 2.5G PoE with something larger. Unfortunately, Ubiquiti's least expensive 2.5G switch with >=10 PoE ports is the Pro Max 24 PoE, which is four times the price and nine times the size of the Flex 2.5G PoE. If you don't have the space or the budget for enough switch, there are alternatives solutions, of course:
+
+### 1. Plug your lowest-bandwidth devices into the gateway.
+  * For example, I have a pair of smart home hubs plugged into mine. These barely use any bandwidth at all, and they only connect at 100Mbps in the first place.
+  * If you don't have an NVR, cameras can be another good choice. UniFi cameras only talk to the device running Protect, and in small installations that's often the gateway. They're low-bandwidth, too; even a 4K camera only generates 12-20Mbps.
+
+### 2. Upgrade to a more powerful gateway
+  * For $80 more, the Cloud Gateway Fiber's CPU is roughly twice as powerful as that of the CGMax. This buys you a lot more headroom for CPU-based switching at full speed.
+
+### 3. Just ignore it
+  * For some users and some use cases, this just isn't a problem. If their NAS is connected to a 2.5Gbps port on the gateway, but they only see 1.8Gbps throughput on file transfers sometimes, they're fine with that. Maybe you can be too!
+
+### 4. Use _two_ switches
+For this particular user, option 1 wasn't possible, since all devices connected to the switch require PoE, and the CGMax doesn't have any PoE outputs. That makes upgrading to the CGFiber doubly viable, since it has a single PoE port. Move something (perhaps the doorbell) to the CGFiber's PoE port, then move the NAS to the now-available port on the switch. But then we noticed that they had omitted a chime, which also requires PoE, so we're still short one PoE port.
+
+The next best option seems to be adding secondary switch. I'd recommend an Ultra switch, powered by the Flex 2.5G PoE. That provides 42w of PoE budget on the second switch, which is sufficient to two cameras, the doorbell, and the chime &mdash; none of which would have benefited from 2.5G connectivity. With the 60w power adapter, the Ultra would have enough to power all three cameras, doorbell, and chime -- leaving the NAS, access points, and downstream Flex mini for the 2.5G ports on the primary switch.
+
+<Image src="/fixed-network-topology.png" width={600} height={420}
+       alt="Diagram depicting a local-area network where there is only one LAN connection to the gateway"/>
+
+[^1]: Some switches &mdash; including Unifi's [Flex-2.5G-8](https://store.ui.com/us/en/category/switching-utility/products/usw-flex-2-5g-8) and its PoE cousin, as alluded [here](https://help.ui.com/hc/en-us/articles/26884644878615-Flow-Control) &mdash; aren't like this. Instead, they are an array of smaller, internally connected switches. Accordingly, you'll have full bandwidth between each inner sub-switch, and then some lesser, limited bandwidth between those. It's not always obvious which ports have full bandwidth to which other switches, but in general, expect them to be arrayed side-by-side. For example, a 24-port switch might be comprised of three eight-port switches, such that ports 1-8 share a single backplane link to ports 9-16, and another link to ports 17-24. Switches like that can be less expensive than a full-bandwidth 24-port switch, but they make things more complicated if you're trying to ensure optimal bandwidth between devices at all times.
