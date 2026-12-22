@@ -89,7 +89,9 @@ jobs:
   # R2_SECRET_ACCESS_KEY secrets, to turn this on.
   live:
     if: vars.R2_ENDPOINT != '' && inputs.site == 'live' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    # On my own cluster (homelab's argocd/apps/arc-runners-jakerobb-dev/), because
+    # the R2 token only works from my home IP address.
+    runs-on: arc-runner-jakerobb-dev
     timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: "1"
@@ -123,15 +125,7 @@ jobs:
       # longer part of the site are deleted.
       - name: Upload
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: auto
-          AWS_ENDPOINT_URL: ${{ vars.R2_ENDPOINT }}
-          DESTINATION: s3://jakerobb-dev-site
-        run: |
-          aws s3 cp out/_next/static "$DESTINATION/_next/static" --recursive --no-progress \
-            --cache-control "public, max-age=31536000, immutable"
-          aws s3 cp out "$DESTINATION" --recursive --exclude "_next/static/*" --no-progress \
-            --cache-control "no-cache"
-          aws s3 sync out "$DESTINATION" --delete --exclude "_next/static/*" --size-only --no-progress \
-            --cache-control "no-cache"
+          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node scripts/upload.mjs out jakerobb-dev-site --immutable _next/static --delete
