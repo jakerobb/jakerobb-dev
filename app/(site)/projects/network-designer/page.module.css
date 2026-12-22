@@ -1,5 +1,9 @@
 .page {
-  padding: 2rem;
+  padding: 1rem;
+
+  @media (width >= 40rem) {
+    padding: 2rem;
+  }
 }
 
 li:last-child {

@@ -23,6 +23,8 @@ export async function getPostBySlug(slug: string) {
       source: content,
       options: {
         parseFrontmatter: false,
+        // By default, it silently removes anything in braces, such as width={600}. That's meant for untrusted authors.
+        blockJS: false,
         mdxOptions: {
           remarkPlugins: [remarkGfm],
         },

@@ -14,33 +14,35 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   return (
-    <div className="mx-auto p-4">
+    <div className="max-w-[50rem] lg:max-w-[102rem] p-4">
       <LegacyRedirect/>
-      {/* Hero: avatar + About card */}
+      {/* On narrow screens, everything is in one column. On others, each card is three grid columns wide. The maximum width,
+          above, leaves room for two cards side by side: Blog posts goes beside the others, and the last row takes any
+          height it has left over, so it doesn't push them apart. */}
       <section
-        className="grid gap-6 auto-rows-min [grid-template-columns:repeat(auto-fill,15rem)] grid-flow-row-dense justify-start items-start">
-        <div className="col-span-3 lg:col-span-1">
+        className="grid gap-6 grid-cols-1 auto-rows-min items-start lg:grid-cols-[repeat(auto-fill,15rem)] lg:grid-rows-[auto_auto_1fr] lg:grid-flow-row-dense lg:justify-start">
+        <div>
           <Avatar size={150}/>
         </div>
 
         <Card
           title="Jake Robb"
           subtitle="Hi, I'm Jake. This is my website. Have a look around!"
-          className="w-full lg:max-w-[28rem] text-center col-span-3 lg:col-span-2"
+          className="w-full lg:max-w-[28rem] text-center lg:col-span-2"
           horizontal
         >
           {...TopLinks({iconSize: 50})}
         </Card>
 
-        <Card title="Blog posts" className="w-full lg:w-[45rem] col-span-3 row-span-2">
+        <Card title="Blog posts" className="w-full lg:w-[45rem] lg:col-span-3 lg:row-span-3">
           {...await BlogEntries({recent: 4, size: 50})}
         </Card>
 
-        <Card title="Cars" className="w-full lg:w-[45rem] col-span-3" horizontal>
+        <Card title="Cars" className="w-full lg:w-[45rem] lg:col-span-3" horizontal>
           {...Cars({imageWidth: 100, imageHeight: 70})}
         </Card>
 
-        <Card title="Projects" className="w-full lg:w-[45rem] col-span-3" horizontal>
+        <Card title="Projects" className="w-full lg:w-[45rem] lg:col-span-3" horizontal>
           {...Projects({iconSize: 95})}
         </Card>
       </section>
