@@ -92,7 +92,7 @@ export default function Shell({sidebar, children}: ShellProps) {
           translateX: showSidebar ? 0 : "-100%"
         }}
         transition={{ type: "tween", duration: MOTION_DURATION }}
-        className={`${isDesktop ? "relative shrink-0 shadow-lg" : "fixed inset-y-0 left-0 h-screen shadow-2xl"} overflow-y-auto border-r border-slate-200 bg-white z-50`}
+        className={`${isDesktop ? "relative shrink-0 shadow-lg" : "fixed inset-y-0 left-0 h-screen shadow-2xl"} overflow-y-auto border-r border-slate-200 bg-slate-100 z-50`}
         aria-hidden={showSidebar ? undefined : true}
         style={{ willChange: "width, padding", pointerEvents: showSidebar ? "auto" : "none" }}
       >
@@ -109,10 +109,10 @@ export default function Shell({sidebar, children}: ShellProps) {
     // "decay" | "spring" | "keyframes" | "tween" | "inertia"
     <MotionConfig transition={{duration: MOTION_DURATION, type: "spring", bounce: 0.3}}>
       <LayoutGroup>
-        <div className="min-h-screen flex bg-slate-50 text-slate-900">
+        <div className="min-h-screen flex bg-white text-slate-900">
           {sidebarContent}
           {/* Page content */}
-          <div className="flex-1 bg-slate-50">
+          <div className="flex-1 min-w-0 bg-white">
             {onHomePage || isDesktop || (<div className="h-[100px] w-[100px] float-left m-1"/>)}
             <main>
               {children}

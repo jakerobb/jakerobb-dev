@@ -3,7 +3,9 @@
 import {useEffect, useState} from "react";
 import {isLiveSite} from "@/lib/client/site";
 
-/** On the beta site, shows which version this is, for promoting it to the real one. */
+const PROMOTE_URL = "https://github.com/jakerobb/jakerobb-dev/actions/workflows/promote.yml";
+
+/** On the beta site, shows which version this is, and links to the workflow that promotes it to the real one. */
 export default function BetaVersion() {
   const [version, setVersion] = useState<string>();
 
@@ -18,8 +20,14 @@ export default function BetaVersion() {
 
   if (!version) return null;
   return (
-    <div className="fixed right-0 bottom-0 z-50 rounded-tl bg-slate-800 px-2 py-1 font-mono text-xs text-white">
+    <a
+      href={PROMOTE_URL}
+      target="_blank"
+      rel="noreferrer"
+      title="Promote a version to jakerobb.dev"
+      className="fixed right-0 bottom-0 z-50 rounded-tl bg-slate-800 px-2 py-1 font-mono text-xs text-white hover:underline"
+    >
       Beta {version}
-    </div>
+    </a>
   );
 }
