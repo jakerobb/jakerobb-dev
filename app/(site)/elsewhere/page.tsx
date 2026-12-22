@@ -16,7 +16,7 @@ export default function Elsewhere() {
         <li>Tech stuff
           <ul>
             <li><a href="https://github.com/jakerobb">GitHub</a></li>
-            <li><a href="https://bitbucket.org/jakerobb">BitBucket</a> - where the source to this site resides</li>
+            <li><a href="https://bitbucket.org/jakerobb">BitBucket</a></li>
             <li><a href="https://stackoverflow.com/users/535401/jakerobb">StackOverflow</a></li>
           </ul>
         </li>
@@ -35,8 +35,8 @@ export default function Elsewhere() {
               won&apos;t likely start
             </li>
             <li>
-              <a href="https://robb.online/">Squarespace blog</a> - I hardly used this; I&apos;ll probably make a blog
-              here instead!
+              <a href="https://robb.online/">Squarespace blog</a> - I hardly used it; now I&apos;ll hardly use this one
+              instead!
             </li>
           </ul>
         </li>

@@ -15,22 +15,15 @@ export default function Meta() {
       <h2>Technology</h2>
       <P>
         This site is developed using Next.js. <a href="https://github.com/jakerobb/jakerobb-dev">Source code is in
-        GitHub</a>. At the time of writing, I don&apos;t have CI/CD set up. I plan to do so using GitHub Actions. I used
-        to use BitBucket Pipelines, but I like GHA a lot better.
+        GitHub</a>. CI/CD uses GitHub Actions, with a combination of GHA hosted runners and self-hosted runners using
+        ARC on my homelab Kubernetes cluster.
       </P>
       <P>
-        It&apos;s hosted, alongside some other projects, on a three-node Kubernetes cluster at
-        <a href="https://www.linode.com/">Linode</a>. The content is served by
-        <a href="https://github.com/nginx/nginx">nginx</a> (with my Dockerfile pointing at
-        <a href="https://hub.docker.com/_/nginx/tags?page=1&name=stable-alpine&ordering=-name">nginx:stable-alpine</a>).
+        It&apos;s hosted as pure static content on Cloudflare R2. I also run a beta version on my homelab cluster for
+        testing purposes before I publish changes.
       </P>
       <P>
-        Domain name services are provided by <a href="https://www.hover.com">Hover</a>. I intend to move to Cloudflare
-        DNS, as they have an API.
-      </P>
-      <P>
-        Kubernetes ingress with TLS termination is also implemented with nginx, using certificates generated using
-        <a href="https://letsencrypt.org/">Let&apos;s Encrypt</a>. I use cert-manager to automate this.
+        Domain name services are provided by Cloudflare DNS.
       </P>
       <h2>Update cadence</h2>
       <P>
@@ -60,7 +53,7 @@ export default function Meta() {
       <P>
         If you like what I&apos;ve done here and want to support me, thanks! I plan to set up a Patreon or similar in
         the near future, with expectations of generating approximately $0/year in income. If I&apos;m lucky, maybe
-        someday I&apos;ll cover my $5/month in hosting costs.
+        someday I&apos;ll cover my DNS registration costs.
       </P>
     </div>
   );
