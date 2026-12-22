@@ -1,5 +1,5 @@
-# The beta site, beta.jakerobb.org. The real one is the same files in a Cloudflare
-# R2 bucket, with no image involved (see .github/workflows/publish.yml).
+# The beta site, beta.jakerobb.org. The real one is the same files, copied out of
+# this image into a Cloudflare R2 bucket (see .github/workflows/promote.yml).
 #
 # Runs natively on the build host (the output is platform-independent). Base
 # images are pinned by digest as well as tag; Renovate bumps both together.
@@ -12,13 +12,16 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
-# Which releases of the calculators and network designer to load.
-ARG APPS_CHANNEL=beta
-RUN NEXT_PUBLIC_APPS_CHANNEL="$APPS_CHANNEL" npm run build
+RUN npm run build
+
+ARG VERSION=unknown
+ARG COMMIT=unknown
+RUN printf '{"version": "%s", "commit": "%s"}\n' "$VERSION" "$COMMIT" > out/version.json
 
 FROM nginxinc/nginx-unprivileged:1.31.7-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/out/ /usr/share/nginx/html/
+# Not nginx's own folder, which has a page of its own in it.
+COPY --from=build /app/out/ /site/
 
 EXPOSE 8080

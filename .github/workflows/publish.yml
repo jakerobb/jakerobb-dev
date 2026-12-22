@@ -1,29 +1,23 @@
 name: Publish
 
-# A push to main builds the beta site's image, for beta.jakerobb.org. Running
-# this by hand with "live" puts main on jakerobb.dev.
+# A push to main builds the beta site's image, for beta.jakerobb.org. promote.yml
+# puts one of those on jakerobb.dev.
 on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      site:
-        description: Which site to publish
-        type: choice
-        options: [beta, live]
-        default: beta
 
 permissions:
   contents: read
 
 concurrency:
-  group: publish-${{ inputs.site || 'beta' }}
+  group: publish
 
 jobs:
   # Set the repository variable PUBLISH_BETA to true, and the DOCKERHUB_USERNAME
   # and DOCKERHUB_TOKEN secrets, to turn this on.
   beta:
-    if: vars.PUBLISH_BETA == 'true' && inputs.site != 'live' && github.ref == 'refs/heads/main'
+    if: vars.PUBLISH_BETA == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -53,6 +47,9 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
+          build-args: |
+            VERSION=${{ steps.date.outputs.tag }}
+            COMMIT=${{ github.sha }}
           tags: |
             jakerobb/jakerobb-dev:latest
             jakerobb/jakerobb-dev:${{ steps.date.outputs.tag }}
@@ -84,48 +81,3 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.HOMELAB_DISPATCH_TOKEN }}
         run: gh workflow run renovate-on-publish.yml --repo jakerobb/homelab --ref main
-
-  # Set the repository variable R2_ENDPOINT, and the R2_ACCESS_KEY_ID and
-  # R2_SECRET_ACCESS_KEY secrets, to turn this on.
-  live:
-    if: vars.R2_ENDPOINT != '' && inputs.site == 'live' && github.ref == 'refs/heads/main'
-    # On my own cluster (homelab's argocd/apps/arc-runners-jakerobb-dev/), because
-    # the R2 token only works from my home IP address.
-    runs-on: arc-runner-jakerobb-dev
-    timeout-minutes: 15
-    env:
-      NEXT_TELEMETRY_DISABLED: "1"
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Check images for metadata
-        run: npm run check:images
-
-      - name: Install
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Check links
-        run: npm run check:links
-
-      # Files with a hash in their names are cached for good and go first. Old
-      # ones are left for pages that are already open; other files that are no
-      # longer part of the site are deleted.
-      - name: Upload
-        env:
-          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: node scripts/upload.mjs out jakerobb-dev-site --immutable _next/static --delete

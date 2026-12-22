@@ -84,3 +84,9 @@ jobs:
 
       - name: Check
         run: bash scripts/check-server.sh http://localhost:8080
+
+      # What promote.yml puts on the real site.
+      - name: Check the files inside
+        run: |
+          bash scripts/files-from-image.sh site out
+          node scripts/check-links.mjs

@@ -24,6 +24,7 @@ expect /about/ 200 "Content-Type: text/html"
 expect /about 301 "Location: /about/"
 expect /resume.html 200
 expect /wrong-side/ 200
+expect /version.json 200 "Content-Type: application/json"
 expect /images/tourx/1.png 301 "Location: https://media.jakerobb.dev/images/tourx/1.png"
 expect /no-such-page 404 "Content-Type: text/html"
 

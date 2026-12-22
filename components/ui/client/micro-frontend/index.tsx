@@ -1,9 +1,9 @@
 "use client";
 
 import {useEffect, useRef, useState} from "react";
+import {isLiveSite} from "@/lib/client/site";
 
 const APPS_URL = process.env.NEXT_PUBLIC_APPS_URL || "https://apps.jakerobb.dev";
-const CHANNEL = process.env.NEXT_PUBLIC_APPS_CHANNEL || "live";
 
 // What each app's remote.js provides. It's described in the README of the app's repository.
 type Remote = {
@@ -16,7 +16,8 @@ type Props = {
 }
 
 async function loadRemote(app: Props["app"]): Promise<Remote> {
-  return import(/* turbopackIgnore: true */ /* webpackIgnore: true */ `${APPS_URL}/${app}/${CHANNEL}/remote.js`);
+  const channel = isLiveSite() ? "live" : "beta";
+  return import(/* turbopackIgnore: true */ /* webpackIgnore: true */ `${APPS_URL}/${app}/${channel}/remote.js`);
 }
 
 /** Loads an app that's built and released from its own repository, and draws it here. */

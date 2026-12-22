@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Shell from "@/components/layout/shell";
 import Sidebar from "@/components/ui/server/sidebar";
+import BetaVersion from "@/components/ui/client/beta-version";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,6 +30,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Shell sidebar={<Sidebar/>}>{children}</Shell>
+        <BetaVersion/>
       </body>
     </html>
   );
