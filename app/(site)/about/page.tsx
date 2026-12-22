@@ -136,8 +136,8 @@ export default function About() {
         </figure>
       </a>
       <P>
-        In 2019, I encountered a cartoon which, along with some other clues, led me to do some research which led me
-        to suspect I have some degree of
+        In 2019, I encountered a cartoon which, along with some other clues, led me to do some research, which in turn
+        led me to suspect I have some degree of
         <a href="https://en.wikipedia.org/wiki/Attention_deficit_hyperactivity_disorder">ADHD</a> and
         <a href="https://en.wikipedia.org/wiki/Obsessive%E2%80%93compulsive_disorder">OCD</a>, with a possible hint of
         <a href="https://en.wikipedia.org/wiki/Autism_spectrum">ASD</a>. Fun, right? All of those are fairly common for
