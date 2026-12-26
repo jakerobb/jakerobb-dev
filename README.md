@@ -35,8 +35,8 @@ allowed), and start the site with `NEXT_PUBLIC_APPS_URL` set to that address.
 
 ## Publishing
 
-- **Beta:** every push to `main` builds an nginx image (`publish.yml`), for a site on my home network. That site shows its
-  version, like `20261222174116`, in the corner of each page.
+- **Beta:** every push to `main` builds an nginx image (`publish.yml`), for a site on my home network, unless it only
+  changes files in `docs/`. That site shows its version, like `20261222174116`, in the corner of each page.
 - **Live:** run the **Promote to live** workflow (`promote.yml`) with a version that's been on beta. It copies the site out
   of that version's image, without rebuilding it, and uploads it to a Cloudflare R2 bucket. To undo a release, promote the
   version before it.
